@@ -49,6 +49,7 @@ add_executable(parada2
     src/drivers/bme_280/bme280_driver.c
     src/drivers/IMU/imu.c
     src/drivers/hmc5883l/hmc5883l.c
+    src/drivers/sx1278/sx1278_pico.c
 
 
     src/sensors/sensors.c
@@ -60,12 +61,8 @@ add_executable(parada2
     src/system/system.c
 
     src/telemetry/packet.c
-    src/telemetry/SX1278.c
-    src/telemetry/SX1278_hw.c
-    src/telemetry/sx127x_pico_spi.c
 
     libs/bosch/bme280.c
-    libs/sx127x/src/sx127x.c
     
 
 )
@@ -99,12 +96,12 @@ target_include_directories(parada2 PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
         ${CMAKE_CURRENT_LIST_DIR}/libs/libnmea/src/nmea
         ${CMAKE_CURRENT_LIST_DIR}/libs/libnmea/src/parsers
-        ${CMAKE_CURRENT_LIST_DIR}/libs/sx127x/include
 )
 
 
 # Add any user requested libraries
 target_link_libraries(parada2 
+        pico_stdlib
         hardware_spi
         hardware_i2c
         hardware_uart
