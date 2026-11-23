@@ -18,8 +18,6 @@ volatile bool telemetry_is_due = false;
 repeating_timer_t telemetry_timer;
 bool telemetry_callback_is_running = false;
 
-static SX1278_hw_t sx_hw;
-static SX1278_t sx;
 
 status_t system_init(void) {
 
@@ -57,7 +55,7 @@ status_t system_init(void) {
     log_success("Communication initialization successful");
   }
 
-  init_status = radio_init(&sx_hw, &sx, &system_ctx);
+  init_status = radio_init(&system_ctx);
   if (init_status != STATUS_OK) {
     log_error("Radio initialization failed", init_status);
   } else {
@@ -175,7 +173,12 @@ void system_run(void) {
       packet_t telemetry_packet = create_packet(
           &system_state_machine, &system_ctx, &sensors, &gps_data);
       log_info("Packet no. %d has been created!", telemetry_packet.packet_id);
-      status_t t_status = send_packet(&sx,&telemetry_packet);
+      //status_t t_status = send_packet(&telemetry_packet);
+      const uint8_t test[] = "ahoj";
+#include "drivers/sx1278/sx1278_pico.h"
+
+      int t_status = sx1278_transmit(test, sizeof(test) - 1, 5000);
+      log_info("TX result: %d\n", t_status);
       if (t_status != STATUS_OK) {
         log_warning("Radio packet has failed");
       }
