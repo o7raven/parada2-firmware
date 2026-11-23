@@ -4,54 +4,54 @@
 #include "system/status.h"
 #include <sys/types.h>
 #include "config/hardware_config.h"
-#include "telemetry/SX1278.h"
-#include "telemetry/SX1278_hw.h"
 #include "drivers/SPI/spi.h"
+#include "drivers/sx1278/sx1278_pico.h"
 
-#include "telemetry/sx127x_pico_spi.c"
 static size_t packet_size = sizeof(packet_t);
-status_t send_packet(SX1278_t *sx, packet_t *sys_packet){
-    static int lora_ret;
+status_t send_packet(packet_t *sys_packet){
+    if (sys_packet == NULL) {
+        return STATUS_ERROR;
+    }
 
+    size_t packet_size = sizeof(packet_t);
 
-    log_info("Sending a packet of size %d bytes", packet_size);
-    //lora_ret = SX1278_transmit(sx, (uint8_t*)sys_packet, packet_size, 10000);
-    char* data = "ahoj";
-    lora_ret = SX1278_transmit(sx, (uint8_t*)data, 4, 3000);
-    log_info("Lora transmission: %d", lora_ret);
+    log_info(
+        "Sending packet, size: %d bytes",
+        (int)packet_size
+    );
 
+    int result = sx1278_transmit(
+        (const uint8_t *)sys_packet,
+        packet_size,
+        5000
+    );
 
+    if (result != SX1278_OK) {
+
+      log_info("SX1278 transmission failed: %d", result);
+
+      return STATUS_ERROR;
+    }
+
+    log_success("SX1278 transmission successful");
 
     return STATUS_OK;
 }
 
-status_t radio_init(SX1278_hw_t *hw, SX1278_t *sx, system_context_t* ctx){
+// @Note : ADD CONTEXT
+status_t radio_init(system_context_t* ctx){
 
-    ctx->radio_ok = false;
 
-    hw->dio0.pin = PIN_RADIO_DIO0;
-    hw->nss.pin = PIN_RADIO_CS;
-    hw->reset.pin = PIN_RADIO_RESET;
-    hw->spi = SPI_PORT;
+   int result = sx1278_init();
+   uint8_t version = sx1278_get_version();
+   log_info("SX1278 version: 0x%02X", version);
 
-    sx->hw = hw;
-
-    uint8_t version = SX1278_SPIRead(sx, 0x42);
-    log_info("SX1278 version: 0x%02X", version);
-    // @Note Check if the radio is connected and working properly
-    if (version == 0x12) {
-        log_success("SX1278 radio module is connected and working properly");
-        ctx->radio_ok = true;
-    } else {
-        log_error("SX1278 radio module is not connected or not working properly", STATUS_RADIO_NOT_FOUND);
-        ctx->radio_ok = false;
-        return STATUS_RADIO_NOT_FOUND;;
+    if (result != SX1278_OK && version != 0x12) {
+        log_error("SX1278 initialization failed", result);
+        return STATUS_ERROR;
     }
-    SX1278_init(sx, 434000000, SX1278_POWER_17DBM, SX1278_LORA_SF_7,
-                SX1278_LORA_BW_125KHZ, SX1278_LORA_CR_4_5, SX1278_LORA_CRC_EN,
-                10);
 
-        
+    log_success("SX1278 initialized successfully");
 
     return STATUS_OK;
 }
