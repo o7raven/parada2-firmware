@@ -27,6 +27,7 @@
  * Remaining fields: each generated value starts with a comma.
  */
 #define CSV_REST(X, p) \
+    X("system_uptime",  "%lu", (unsigned long)(p)->uptime, CSV_SEPARATOR) \
     X("state_current_state",  "%d", (int)(p)->state_m.current_state, CSV_SEPARATOR) \
     X("state_previous_state", "%d", (int)(p)->state_m.previous_state, CSV_SEPARATOR) \
     X("state_time_ms", "%lu", (unsigned long)(p)->state_m.state_time_ms, CSV_SEPARATOR) \
@@ -34,36 +35,35 @@
     X("power_ok", "%u", (unsigned)(p)->system_ctx.power_ok, CSV_SEPARATOR) \
     X("low_battery", "%u", (unsigned)(p)->system_ctx.low_battery, CSV_SEPARATOR) \
     X("critical_fault", "%u", (unsigned)(p)->system_ctx.critical_fault, CSV_SEPARATOR) \
-    X("gps_found", "%u", (unsigned)(p)->system_ctx.gps_found, CSV_SEPARATOR) \
     X("bme280_ok", "%u", (unsigned)(p)->system_ctx.sensors.bme280_ok, CSV_SEPARATOR) \
     X("hmc5883l_ok", "%u", (unsigned)(p)->system_ctx.sensors.hmc5883l_ok, CSV_SEPARATOR) \
     X("imu_ok", "%u", (unsigned)(p)->system_ctx.sensors.imu_ok, CSV_SEPARATOR) \
     X("sensors_ok", "%u", (unsigned)(p)->system_ctx.sensors.sensors_ok, CSV_SEPARATOR) \
-    X("bme280_pressure", "%f", (double)(p)->sensors.bme280.pressure, CSV_SEPARATOR) \
-    X("bme280_temperature", "%f", (double)(p)->sensors.bme280.temperature, CSV_SEPARATOR) \
-    X("bme280_humidity", "%f", (double)(p)->sensors.bme280.humidity, CSV_SEPARATOR) \
-    X("hmc5883l_x", "%f", (double)(p)->sensors.hmc.x_axis, CSV_SEPARATOR) \
-    X("hmc5883l_y", "%f", (double)(p)->sensors.hmc.y_axis, CSV_SEPARATOR) \
-    X("hmc5883l_z", "%f", (double)(p)->sensors.hmc.z_axis, CSV_SEPARATOR) \
-    X("imu_acc_x", "%f", (double)(p)->sensors.imu.acc_X, CSV_SEPARATOR) \
-    X("imu_acc_y", "%f", (double)(p)->sensors.imu.acc_Y, CSV_SEPARATOR) \
-    X("imu_acc_z", "%f", (double)(p)->sensors.imu.acc_Z, CSV_SEPARATOR) \
-    X("imu_gyro_x", "%f", (double)(p)->sensors.imu.gyro_X, CSV_SEPARATOR) \
-    X("imu_gyro_y", "%f", (double)(p)->sensors.imu.gyro_Y, CSV_SEPARATOR) \
-    X("imu_gyro_z", "%f", (double)(p)->sensors.imu.gyro_Z, CSV_SEPARATOR) \
-    X("gps_valid", "%u", (unsigned)(p)->gps_data.valid, CSV_SEPARATOR) \
-    X("gps_lon", "%f", (double)(p)->gps_data.lon, CSV_SEPARATOR) \
-    X("gps_lat", "%f", (double)(p)->gps_data.lat, CSV_SEPARATOR) \
-    X("gps_alt", "%f", (double)(p)->gps_data.alt, CSV_SEPARATOR) \
-    X("gps_time", "%s", (p)->gps_data.time, CSV_SEPARATOR) \
-    X("gps_hdop", "%f", (double)(p)->gps_data.hdop, CSV_SEPARATOR) \
-    X("gps_vdop", "%f", (double)(p)->gps_data.vdop, CSV_SEPARATOR) \
-    X("gps_pdop", "%f", (double)(p)->gps_data.pdop, CSV_SEPARATOR) \
-    X("gps_sats_used", "%u", (unsigned)(p)->gps_data.sats_used, CSV_SEPARATOR) \
-    X("gps_sats_in_view", "%u", (unsigned)(p)->gps_data.sats_in_view, CSV_SEPARATOR) \
-    X("gps_fix_qty", "%u", (unsigned)(p)->gps_data.fix_qty, CSV_SEPARATOR) \
-    X("gps_fix_type", "%u", (unsigned)(p)->gps_data.fix_type, CSV_SEPARATOR) \
-    X("gps_knots", "%f", (double)(p)->gps_data.knots, CSV_SEPARATOR) \
+    X("bme280_pressure", "%f", (double)(p)->pressure/100.0f, CSV_SEPARATOR) \
+    X("bme280_temperature", "%f", (double)(p)->temperature/100.0f, CSV_SEPARATOR) \
+    X("bme280_humidity", "%f", (double)(p)->humidity/100.0f, CSV_SEPARATOR) \
+    X("hmc5883l_x", "%f", (double)(p)->mag_x/100.0f, CSV_SEPARATOR) \
+    X("hmc5883l_y", "%f", (double)(p)->mag_y/100.0f, CSV_SEPARATOR) \
+    X("hmc5883l_z", "%f", (double)(p)->mag_z/100.0f, CSV_SEPARATOR) \
+    X("imu_acc_x", "%f", (double)(p)->imu_accel_x/100.0f, CSV_SEPARATOR) \
+    X("imu_acc_y", "%f", (double)(p)->imu_accel_y/100.0f, CSV_SEPARATOR) \
+    X("imu_acc_z", "%f", (double)(p)->imu_accel_z/100.0f, CSV_SEPARATOR) \
+    X("imu_gyro_x", "%f", (double)(p)->imu_gyro_x/100.0f, CSV_SEPARATOR) \
+    X("imu_gyro_y", "%f", (double)(p)->imu_gyro_y/100.0f, CSV_SEPARATOR) \
+    X("imu_gyro_z", "%f", (double)(p)->imu_gyro_z/100.0f, CSV_SEPARATOR) \
+    X("gps_valid", "%u", (unsigned)(p)->valid, CSV_SEPARATOR) \
+    X("gps_lon", "%f", (double)(p)->longitude/100000.0f, CSV_SEPARATOR) \
+    X("gps_lat", "%f", (double)(p)->latitude/1000000.0f, CSV_SEPARATOR) \
+    X("gps_alt", "%f", (double)(p)->altitude/100.0f, CSV_SEPARATOR) \
+    X("gps_time", "%s", (p)->time, CSV_SEPARATOR) \
+    X("gps_hdop", "%f", (double)(p)->hdop/100.0f, CSV_SEPARATOR) \
+    X("gps_vdop", "%f", (double)(p)->vdop/100.0f, CSV_SEPARATOR) \
+    X("gps_pdop", "%f", (double)(p)->pdop/100.0f, CSV_SEPARATOR) \
+    X("gps_sats_used", "%u", (unsigned)(p)->sats_used, CSV_SEPARATOR) \
+    X("gps_sats_in_view", "%u", (unsigned)(p)->sats_in_view, CSV_SEPARATOR) \
+    X("gps_fix_qty", "%u", (unsigned)(p)->fix_qty, CSV_SEPARATOR) \
+    X("gps_fix_type", "%u", (unsigned)(p)->fix_type, CSV_SEPARATOR) \
+    X("gps_knots", "%f", (double)(p)->knots/100.0f, CSV_SEPARATOR) \
     X("crc16", "%u", (unsigned)(p)->crc16, "")
 
 /* Generate column names. */

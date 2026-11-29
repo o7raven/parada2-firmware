@@ -19,6 +19,9 @@ status_t abstract_spi_init(void)
     gpio_set_function(PIN_SCK, GPIO_FUNC_SPI);
     gpio_set_function(PIN_MOSI, GPIO_FUNC_SPI);
 
+    gpio_put(PIN_CS, 1); // Set CS high
+    gpio_put(PIN_RADIO_CS, 1); // Set CS high
+
 
 
      return STATUS_OK;

@@ -26,7 +26,7 @@
 
 // microsd
 // chip select bad name no reason to fix
-//#define PIN_CS 17
+#define PIN_CS 16
 #define MICROSD_DRIVE "0:"
 #define DATA_DIRECTORY "data"
 #define FILE_NAME_FORMAT "0:/data/data_%04lu.csv"

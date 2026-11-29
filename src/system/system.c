@@ -173,12 +173,9 @@ void system_run(void) {
       packet_t telemetry_packet = create_packet(
           &system_state_machine, &system_ctx, &sensors, &gps_data);
       log_info("Packet no. %d has been created!", telemetry_packet.packet_id);
-      //status_t t_status = send_packet(&telemetry_packet);
-      const uint8_t test[] = "ahoj";
-#include "drivers/sx1278/sx1278_pico.h"
 
-      int t_status = sx1278_transmit(test, sizeof(test) - 1, 5000);
-      log_info("TX result: %d\n", t_status);
+      status_t t_status = send_packet(&telemetry_packet);
+
       if (t_status != STATUS_OK) {
         log_warning("Radio packet has failed");
       }

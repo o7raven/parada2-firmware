@@ -8,7 +8,7 @@
 
 #include "misc/time_increment.h"
 
-typedef enum{
+typedef enum : uint8_t{
     STATE_RUN,
     STATE_SAFE,
     STATE_ERROR,

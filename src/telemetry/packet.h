@@ -7,12 +7,37 @@
 typedef struct __attribute__((packed)) {
   // uint32 could potentionally hold packet ids for 24 days
   uint32_t packet_id;
+  uint32_t uptime;
   state_machine_t state_m;
   system_context_t system_ctx;
 
-  sensors_t sensors;
+  int16_t temperature;
+  uint32_t pressure;
+  uint16_t humidity;
 
-  gps_t gps_data;
+  int16_t imu_accel_x;
+  int16_t imu_accel_y;
+  int16_t imu_accel_z;
+
+  int16_t imu_gyro_x;
+  int16_t imu_gyro_y;
+  int16_t imu_gyro_z;
+
+  int16_t mag_x;
+  int16_t mag_y;
+  int16_t mag_z;
+
+  int32_t latitude;
+  int32_t longitude;
+  int32_t altitude;
+
+  uint8_t valid;
+  char time[16];
+  int16_t hdop, vdop, pdop;
+  uint8_t sats_used, sats_in_view, fix_qty;
+  uint8_t fix_type;
+  int16_t knots;
+
 
   uint16_t crc16;
 
