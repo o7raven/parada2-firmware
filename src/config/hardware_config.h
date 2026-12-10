@@ -23,6 +23,7 @@
 #define PIN_MISO 20
 #define PIN_SCK  18
 #define PIN_MOSI 19
+#define SPI_PORT_MICRO_SD spi1
 
 // microsd
 // chip select bad name no reason to fix
